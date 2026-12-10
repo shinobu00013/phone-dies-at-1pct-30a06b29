@@ -1,31 +1,29 @@
 #!/usr/bin/env python3
-"""Phone Dies at 1%: one-line joke generator.
+"""Phone at 1%: a one-line joke.
 
-The program's whole job is to produce a single funny line about the
-moment a phone dies at 1% battery, and write it to /output/entry.txt.
-The line is fixed and hand-written: a joke earns its laugh from one
-tight, lived-in image, not from a random draw, so there is no
-randomness here, no network, and nothing read from outside this repo.
-Standard library only.
+This entry prints a single original joke about a phone giving up at
+1% battery and saves that same line to /output/entry.txt. The line is
+fixed, written by hand, and identical on every run: no randomness, no
+network calls, nothing read from outside this file. Standard library
+only.
 """
 
-import os
+from pathlib import Path
 
-JOKE = (
-    "My phone died at 1% halfway through 'I love you' \u2014 "
-    "my mum got 'I love y' and now thinks I died hating vowels."
-)
+OUTPUT_FILE = Path("/output/entry.txt")
 
 
-def main() -> None:
-    line = JOKE.strip()
-    if not line or len(line) > 140:
-        raise SystemExit("joke line must be 1-140 characters")
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(line + "\n")
+def phone_at_one_percent():
+    return "My phone sat at 1% for an hour, then died the moment I found a charger; it only held on to watch me panic."
+
+
+def main():
+    line = phone_at_one_percent()
+    if len(line) > 140:
+        raise SystemExit("joke must fit in 140 characters")
     print(line)
+    OUTPUT_FILE.parent.mkdir(parents=True, exist_ok=True)
+    OUTPUT_FILE.write_text(line + "\n", encoding="utf-8")
 
 
-if __name__ == "__main__":
-    main()
+main()
